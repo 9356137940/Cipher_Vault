@@ -1,0 +1,10 @@
+FROM node:20-alpine
+WORKDIR /app
+COPY backend/package*.json ./
+RUN npm install --omit=dev
+COPY backend/ ./
+ENV NODE_ENV=production
+ENV ENCRYPTED_STORAGE_PATH=/app/storage/encrypted
+ENV UPLOAD_TEMP_PATH=/app/storage/tmp
+EXPOSE 4000
+CMD ["node", "src/server.js"]

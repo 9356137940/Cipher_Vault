@@ -1,0 +1,13 @@
+Cipher Vault Sample Document
+============================
+
+This is a non-confidential demonstration document for Cipher Vault.
+
+Project: Zero-cloud secure document exchange using encrypted QR codes.
+Controls: AES-256-GCM, HMAC integrity, geofence, expiry, one-time use, JWT+MFA.
+Local AI: summarization and Q&A via Ollama Llama 3 after authorized redemption.
+
+Key facts for testing Q&A:
+- The package courier code for this sample is CV-DEMO-4421.
+- The authorized meeting room is Conference Hall B.
+- The document classification is INTERNAL-DEMO only.

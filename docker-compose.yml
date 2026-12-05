@@ -1,0 +1,63 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/cipher_vault
+      AI_SERVICE_URL: http://ai-service:8001
+      CORS_ORIGIN: http://localhost:5173
+      ENCRYPTED_STORAGE_PATH: /app/storage/encrypted
+      UPLOAD_TEMP_PATH: /app/storage/tmp
+    ports:
+      - "4000:4000"
+    volumes:
+      - encrypted_data:/app/storage/encrypted
+      - tmp_data:/app/storage/tmp
+    depends_on:
+      - mongo
+      - ai-service
+
+  ai-service:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.ai
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      CHROMA_PERSIST_DIR: /app/storage/chroma
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+    ports:
+      - "8001:8001"
+    volumes:
+      - chroma_data:/app/storage/chroma
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:
+  encrypted_data:
+  tmp_data:
+  chroma_data:

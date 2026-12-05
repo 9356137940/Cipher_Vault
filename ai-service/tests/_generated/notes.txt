@@ -1,0 +1,7 @@
+Cipher Vault Support Checklist
+
+When a receiver reports a QR failure, confirm three things in order.
+First, check whether the package was already redeemed by a different device.
+Second, check whether the policy expiry time has already passed.
+Third, check the revocation status of the package.
+Escalate to the security team when all three checks are inconclusive.
